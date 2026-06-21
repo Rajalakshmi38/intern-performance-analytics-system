@@ -1,0 +1,501 @@
+/* =========================
+   DARK THEME
+========================= */
+body.dark-theme{
+    background:#111827 !important;
+    color:#ffffff !important;
+}
+
+/* Header */
+body.dark-theme .top-header{
+    background:#1f2937 !important;
+    border-bottom:1px solid #374151 !important;
+}
+
+body.dark-theme .logo,
+body.dark-theme .header-icons i,
+body.dark-theme .profile span{
+    color:#ffffff !important;
+}
+
+/* Sidebar */
+body.dark-theme .sidebar{
+    background:#0f172a !important;
+    border-right:1px solid #374151 !important;
+}
+
+body.dark-theme .sidebar-title{
+    color:#60a5fa !important;
+}
+
+body.dark-theme .menu li a{
+    color:#ffffff !important;
+}
+
+body.dark-theme .menu li a:hover{
+    background:#374151 !important;
+    color:#ffffff !important;
+}
+
+body.dark-theme .menu .active a{
+    background:#2563eb !important;
+    color:#ffffff !important;
+}
+
+body.dark-theme .logout{
+    color:#ffffff !important;
+}
+
+body.dark-theme .logout:hover{
+    color:#ef4444 !important;
+}
+
+/* Main Content */
+body.dark-theme .main-content{
+    background:#111827 !important;
+}
+
+body.dark-theme .menu-toggle{
+    color:#1f2937 !important;
+}
+
+/* Headings */
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme h4,
+body.dark-theme h5,
+body.dark-theme h6{
+    color:#ffffff !important;
+}
+
+/* Text */
+body.dark-theme p,
+body.dark-theme span,
+body.dark-theme label,
+body.dark-theme td,
+body.dark-theme th,
+body.dark-theme li{
+    color:#ffffff !important;
+}
+
+/* Cards */
+body.dark-theme .card{
+    background:#1f2937 !important;
+    border:1px solid #374151 !important;
+    color:#ffffff !important;
+}
+
+/* Tables */
+body.dark-theme table{
+    background:#1f2937 !important;
+    color:#ffffff !important;
+}
+
+body.dark-theme th{
+    background:#374151 !important;
+    color:#ffffff !important;
+}
+
+body.dark-theme td{
+    border-color:#374151 !important;
+}
+
+/* Inputs */
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme textarea{
+    background:#374151 !important;
+    color:#ffffff !important;
+    border:1px solid #4b5563 !important;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder{
+    color:#d1d5db !important;
+}
+
+/* Input Icons */
+body.dark-theme .input-box i{
+    color:#ffffff !important;
+}
+
+/* Buttons */
+body.dark-theme .btn{
+    background:#2563eb !important;
+    color:#ffffff !important;
+}
+
+body.dark-theme .btn:hover{
+    background:#1d4ed8 !important;
+}
+
+/* Profile Image */
+body.dark-theme .profile-img{
+    border:4px solid #374151 !important;
+}
+
+/* Stats Cards */
+body.dark-theme .stat-card{
+    background:#1f2937 !important;
+    color:#ffffff !important;
+    border:1px solid #374151 !important;
+}
+
+/* Charts */
+body.dark-theme .chart-container{
+    background:#1f2937 !important;
+    border:1px solid #374151 !important;
+}
+
+/* Modal */
+body.dark-theme .modal-content{
+    background:#1f2937 !important;
+    color:#ffffff !important;
+}
+
+/* Search Boxes */
+body.dark-theme .search-box input{
+    background:#374151 !important;
+    color:#ffffff !important;
+}
+
+/* Dropdowns */
+body.dark-theme option{
+    background:#374151 !important;
+    color:#ffffff !important;
+}
+
+/* Success Messages */
+body.dark-theme .success{
+    color:#4ade80 !important;
+}
+
+/* Error Messages */
+body.dark-theme .error{
+    color:#f87171 !important;
+}
+
+
+/*=========================
+   DASHBOARD DARK THEME
+========================= */
+
+/* Dashboard heading */
+body.dark-theme .content h2{
+    color:#ffffff !important;
+}
+
+/* Welcome text */
+body.dark-theme .content > p{
+    color:#cbd5e1 !important;
+}
+
+/* Stat cards */
+body.dark-theme .card{
+    background:#1f2937 !important;
+    border:1px solid #374151 !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.35) !important;
+}
+
+body.dark-theme .card-title{
+    color:#94a3b8 !important;
+}
+
+body.dark-theme .card h3{
+    color:#ffffff !important;
+}
+
+/* Progress background */
+body.dark-theme .progress{
+    background:#374151 !important;
+}
+
+/* Analytics boxes */
+body.dark-theme .chart-box,
+body.dark-theme .grade-box{
+    background:#1f2937 !important;
+    border:1px solid #374151 !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.35) !important;
+}
+
+/* Analytics headings */
+body.dark-theme .box-header h3{
+    color:#ffffff !important;
+}
+
+/* View details link */
+body.dark-theme .view{
+    color:#60a5fa !important;
+}
+
+body.dark-theme .view:hover{
+    color:#93c5fd !important;
+}
+
+/* Quarter labels */
+body.dark-theme .bar span{
+    color:#cbd5e1 !important;
+}
+
+body.dark-theme .bar:nth-child(1){
+     background:#2563eb !important;
+}
+
+body.dark-theme .bar:nth-child(2){
+    background:#16a34a !important;
+}
+
+body.dark-theme .bar:nth-child(3){
+    background:#f59e0b !important;
+}
+
+body.dark-theme .bar:nth-child(4){
+   background:#ef4444 !important;
+}
+
+/* Circle center */
+body.dark-theme .circle-inner{
+    background:#111827 !important;
+}
+
+body.dark-theme .circle-inner h2{
+    color:#ffffff !important;
+}
+
+body.dark-theme .circle-inner p{
+    color:#cbd5e1 !important;
+}
+
+/* Grade legend */
+body.dark-theme .legend div{
+    color:#e5e7eb !important;
+}
+
+/* Card icons */
+body.dark-theme .card-top i{
+    color:#ffffff !important;
+}
+
+/* Notification icon */
+body.dark-theme .header-icons i{
+    color:#ffffff !important;
+}
+
+/* Profile icon */
+body.dark-theme .profile i,
+body.dark-theme .profile span{
+    color:#ffffff !important;
+}
+
+/* Hover effect */
+body.dark-theme .card:hover,
+body.dark-theme .chart-box:hover,
+body.dark-theme .grade-box:hover{
+    transform:translateY(-3px);
+    transition:.3s;
+    border-color:#4b5563 !important;
+}
+
+/* =========================
+  PREDICTION PAGE DARK THEME
+========================= */
+
+/* Main content area */
+body.dark-theme main{
+    background:#0f172a !important;
+}
+
+/* Form Card */
+body.dark-theme .card{
+    background:#1e293b !important;
+    border:1px solid #334155 !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+
+/* Result Card */
+body.dark-theme .result-card{
+    background:#1e293b !important;
+    border:1px solid #334155 !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+
+/* Subtitle */
+body.dark-theme .subheading{
+    color:#cbd5e1 !important;
+}
+
+/* Score percentage */
+body.dark-theme .percentage{
+    color:#60a5fa !important;
+}
+
+/* Grade box */
+body.dark-theme .grade{
+    background:#14532d !important;
+    color:#86efac !important;
+}
+
+/* Metrics labels */
+body.dark-theme .label{
+    color:#ffffff !important;
+}
+
+/* Progress track */
+body.dark-theme .bar-color{
+    background:#475569 !important;
+}
+/* =========================
+   VIEW INTERN PAGE DARK THEME
+========================= */
+
+/* Page subtitle */
+body.dark-theme .content p{
+    color: #cbd5e1 !important;
+}
+
+/* Search / Filter Section */
+body.dark-theme .filter-container,
+body.dark-theme .search-container,
+body.dark-theme .top-controls{
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+}
+
+/* Search Input */
+body.dark-theme .search-box,
+body.dark-theme .search-input,
+body.dark-theme .filter-box,
+body.dark-theme .filter-search
+{
+    background: #374151 !important;
+    color: #ffffff !important;
+    border: 1px solid #4b5563 !important;
+}
+
+
+body.dark-theme .filter-search input{
+    
+    border: none !important;
+
+}
+body.dark-theme .search-box::placeholder,
+body.dark-theme .search-input::placeholder{
+    color: #cbd5e1 !important;
+}
+
+/* Search Icon */
+body.dark-theme .search-box i,
+body.dark-theme .search-icon{
+    color: #cbd5e1 !important;
+}
+
+/* Dropdown */
+body.dark-theme select{
+    background: #374151 !important;
+    color: #ffffff !important;
+    border: 1px solid #4b5563 !important;
+}
+
+/* Table Wrapper */
+body.dark-theme .table-container{
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+}
+
+/* Table */
+body.dark-theme table{
+    background: #1e293b !important;
+    color: #ffffff !important;
+}
+
+body.dark-theme thead{
+    background: #334155 !important;
+}
+
+body.dark-theme th{
+    color: #ffffff !important;
+    border-bottom: 1px solid #475569 !important;
+}
+
+body.dark-theme td{
+    color: #ffffff !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+/* Row Hover */
+body.dark-theme tbody tr:hover{
+    background: rgba(59,130,246,0.08) !important;
+}
+
+/* Footer Area (Total Interns + Pagination) */
+body.dark-theme .table-footer,
+body.dark-theme .pagination-container,
+body.dark-theme .footer-row{
+    background: #1e293b !important;
+    color: #ffffff !important;
+    border-top: 1px solid #334155 !important;
+}
+
+/* Total Interns Text */
+body.dark-theme .total-interns{
+    color: #ffffff !important;
+}
+
+/* Pagination Buttons */
+body.dark-theme .pagination button{
+    background: #374151 !important;
+    color: #ffffff !important;
+    border: 1px solid #4b5563 !important;
+}
+
+body.dark-theme .pagination button.active{
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+}
+
+/* Add Intern Button */
+body.dark-theme .add-btn{
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+body.dark-theme .add-btn:hover{
+    background: #1d4ed8 !important;
+}
+
+/* Edit Button */
+body.dark-theme .edit-btn{
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* Delete Button */
+body.dark-theme .delete-btn{
+    background: #ef4444 !important;
+    color: #ffffff !important;
+}
+
+/* Action Icons */
+body.dark-theme .action-icon,
+body.dark-theme .fa-plus{
+    color: #60a5fa !important;
+}
+
+body.dark-theme .table-card{
+    background: #1e293b !important;
+    color: #ffffff !important;
+}
+
+/* Profile Info */
+body.dark-theme .profile-name,
+body.dark-theme .profile-info small{
+    color:white !important;
+}
+
+@media(max-width:768px){
+
+  body.dark-theme .menu-toggle{
+    color: #fff !important;
+  }
+}

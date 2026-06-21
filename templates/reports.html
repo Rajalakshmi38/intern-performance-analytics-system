@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Reports</title>
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/layout.css') }}">
+
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/reports.css') }}">
+
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/theme.css') }}">
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</head>
+
+<body class="{% if admin[7] == 'Dark' %}dark-theme{% endif %}">
+
+<!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+<!-- HEADER -->
+
+<header class="top-header">
+
+  <div class="header-left">
+
+		<i class="fa-solid fa-bars menu-toggle"
+			onclick="toggleSidebar()"></i>
+
+		<div class="logo">
+				Intern Performance Prediction
+		</div>
+
+  </div>
+
+  <div class="header-icons">
+    <div class="profile">
+
+			<img
+				src="{{ url_for('static', filename='uploads/' + (admin[6] or 'default.png')) }}"
+				alt="Profile"
+				class="header-profile-img">
+
+			<div class="profile-info">
+					<span class="profile-name">{{ admin[3] }}</span>
+					<small>{{ admin[5] }}</small>
+			</div>
+   </div>
+  </div>
+
+</header>
+
+
+<!-- Sidebar -->
+<div class="container">
+
+    <aside class="sidebar" id="sidebar">
+
+	  <div>
+
+        <div class="sidebar-title">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Performance AI</span>
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fa-solid fa-table-columns"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/add_intern">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Add Intern
+                </a>
+            </li>
+
+            <li>
+                <a href="/view_intern">
+                    <i class="fa-solid fa-users"></i>
+                    View Interns
+                </a>
+            </li>
+
+            <li>
+                <a href="/prediction">
+                    <i class="fa-solid fa-bullseye"></i>
+                    Prediction
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/reports">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+	  </div>
+
+    <div class="logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+    </div>
+
+ </aside>
+
+  <!-- Main Content -->
+
+  <main class="main-content">
+
+    <!-- Page Title -->
+
+    <section class="page-title">
+
+        <h1>Reports</h1>
+
+        <p>
+            View and download intern performance reports
+        </p>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>Total Interns</h3>
+
+            <h2 id="totalInterns">0</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Excellent</h3>
+
+            <h2 id="excellentCount">0</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Good</h3>
+
+            <h2 id="goodCount">0</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Needs Improvement</h3>
+
+            <h2 id="needsCount">0</h2>
+
+        </div>
+
+    </section>
+
+    <!-- Reports Table -->
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <h2>Intern Reports</h2>
+
+            <button
+                class="overall-download-btn"
+                onclick="downloadOverallReport()">
+                Download Overall Report
+            </button>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Intern ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Project Score</th>
+                        <th>Attendance</th>
+                        <th>Performance</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="reportTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Dynamic Pagination -->
+
+        <div
+            class="pagination"
+            id="pagination">
+        </div>
+
+    </section>
+
+    <!-- Report Modal -->
+
+    <div class="modal" id="reportModal">
+
+      <div class="modal-content">
+
+        <span
+        class="close-btn"
+        onclick="closeModal()">
+
+            &times;
+
+        </span>
+
+        <div id="reportContent">
+
+        </div>
+
+      </div>
+		</div>
+  </main>
+
+</div>
+
+<script>
+    const interns = [
+{% for intern in interns %}
+ {
+    intern_id: "{{ intern[0] }}",
+    intern_name: "{{ intern[1] }}",
+    department: "{{ intern[2] }}",
+    project_score: {{ intern[3] }},
+    attendance: {{ intern[4] }}, 
+    performance_score: {{ intern[5] if intern[5] else 0 }},
+    start_date: "{{ intern[6] }}",
+    end_date: "{{ intern[7] }}"
+  },
+{% endfor %}
+
+];
+
+// PERFORMANCE CALCULATION
+function getPerformance(score){
+
+    if(score >= 90){
+        return "Excellent";
+    }
+
+    if(score >= 60){
+        return "Good";
+    }
+
+    return "Needs Improvement";
+}
+
+// REMARKS
+function getRemarks(category){
+
+    if(category === "Excellent"){
+        return `
+        The intern has shown excellent performance throughout the internship period.
+        Maintained good attendance and achieved a high performance score.
+        `;
+    }
+
+    if(category === "Good"){
+        return `
+        The intern has demonstrated satisfactory performance. There is room for improvement
+        in attendance and task completion.
+        `;
+    }
+    return `
+    The intern requires improvement in attendance, consistency and task completion.
+    `;
+}
+
+
+// RECOMMENDATIONS
+function getRecommendation(category){
+
+    if(category === "Excellent"){
+        return `
+        Recommended for advanced project assignments and future opportunities.
+        `;
+    }
+
+    if(category === "Good"){
+        return `
+        Recommended for additional training and skill development.
+        `;
+    }
+
+    return `
+    Close mentoring and performance monitoring are recommended.
+    `;
+}
+
+
+// DASHBOARD CARDS
+function updateStatistics(){
+
+    let excellent = 0;
+    let good = 0;
+    let need = 0;
+
+    interns.forEach(intern => {
+
+        const performance =
+        getPerformance(intern.performance_score);
+
+        if(performance === "Excellent"){
+            excellent++;
+        }
+        else if(performance === "Good"){
+            good++;
+        }
+        else{
+            need++;
+        }
+
+    });
+
+    document.getElementById("totalInterns").textContent =
+    interns.length;
+
+    document.getElementById("excellentCount").textContent =
+    excellent;
+
+    document.getElementById("goodCount").textContent =
+    good;
+
+    document.getElementById("needsCount").textContent =
+    need;
+}
+
+
+// PAGINATION VARIABLES
+
+let currentPage = 1;
+const rowsPerPage = 5;
+
+
+// PAGINATION BUTTONS
+function createPagination(){
+
+    const pagination =
+    document.getElementById("pagination");
+
+    pagination.innerHTML = "";
+
+    const totalPages =
+    Math.ceil(interns.length / rowsPerPage);
+
+    // Previous
+
+    const prevBtn =
+    document.createElement("button");
+
+    prevBtn.textContent = "Previous";
+
+    prevBtn.onclick = () => {
+
+        if(currentPage > 1){
+
+            currentPage--;
+
+            renderTable();
+
+            createPagination();
+        }
+    };
+
+    pagination.appendChild(prevBtn);
+
+    // Page Numbers
+
+    for(let i = 1; i <= totalPages; i++){
+
+        const btn =
+        document.createElement("button");
+
+        btn.textContent = i;
+
+        if(i === currentPage){
+
+            btn.classList.add("active");
+        }
+
+        btn.onclick = () => {
+
+            currentPage = i;
+
+            renderTable();
+
+            createPagination();
+        };
+
+        pagination.appendChild(btn);
+    }
+
+    // Next
+
+    const nextBtn =
+    document.createElement("button");
+
+    nextBtn.textContent = "Next";
+
+    nextBtn.onclick = () => {
+
+        if(currentPage < totalPages){
+
+            currentPage++;
+
+            renderTable();
+
+            createPagination();
+        }
+    };
+
+    pagination.appendChild(nextBtn);
+}
+
+// TABLE RENDERING
+function renderTable(){
+
+    const table =
+    document.getElementById("reportTable");
+
+    table.innerHTML = "";
+
+    const start =
+    (currentPage - 1) * rowsPerPage;
+
+    const end =
+    start + rowsPerPage;
+
+    const pageData =
+    interns.slice(start, end);
+
+    pageData.forEach(intern => {
+
+        const performance =
+        getPerformance(
+            intern.performance_score
+        );
+
+        let className = "";
+
+        if(performance === "Excellent"){
+            className = "excellent";
+        }
+        else if(performance === "Good"){
+            className = "good";
+        }
+        else{
+            className = "need";
+        }
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${intern.intern_id}</td>
+
+            <td>${intern.intern_name}</td>
+
+            <td>${intern.department}</td>
+
+            <td>${intern.project_score}</td>
+
+            <td>${intern.attendance}%</td>
+
+            <td class="${className}">
+                ${performance}
+            </td>
+
+            <td>
+
+                <button
+                class="view-btn"
+                onclick="viewReport('${intern.intern_id}')">
+
+                    View
+
+                </button>
+
+                <button
+                class="download-btn"
+                onclick="downloadReport('${intern.intern_id}')">
+
+                    Download
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+    });
+}
+
+
+// VIEW REPORT MODAL
+function viewReport(id, showModal = true){
+
+    const intern =
+    interns.find(item => item.intern_id === id);
+
+	const performanceScore =
+    intern.performance_score;
+
+    const performance =
+    getPerformance(intern.performance_score);
+
+    let resultClass = "";
+
+    if(performance === "Excellent"){
+        resultClass = "excellent";
+    }
+    else if(performance === "Good"){
+        resultClass = "good";
+    }
+    else{
+        resultClass = "need";
+    }
+
+    const reportDate =
+    new Date().toLocaleDateString();
+
+    const reportId =
+    "REP-" + intern.intern_id;
+
+    document.getElementById(
+        "reportContent"
+    ).innerHTML = `
+
+    <div class="report-template">
+
+        <div class="report-company">
+
+            <h1>ABC Technologies Pvt Ltd</h1>
+
+            <p>
+                Innovate | Build | Deliver
+            </p>
+
+        </div>
+
+        <div class="report-title">
+
+            <h2>
+                INTERN PERFORMANCE PREDICTION REPORT
+            </h2>
+
+           
+
+        </div>
+
+        <div class="report-meta">
+
+            <div class="report-meta-box">
+
+                <strong>Report Date</strong>
+                <br><br>
+                ${reportDate}
+
+            </div>
+
+            <div class="report-meta-box">
+
+                <strong>Report ID</strong>
+                <br><br>
+                ${reportId}
+
+            </div>
+
+            <div class="report-meta-box">
+
+                <strong>Generated By</strong>
+                <br><br>
+                AI Prediction System
+
+            </div>
+
+        </div>
+
+        <div class="report-section">
+            1. INTERN DETAILS
+        </div>
+
+        <table class="report-table">
+
+            <tr>
+                <td>Intern ID</td>
+                <td>${intern.intern_id}</td>
+            </tr>
+
+            <tr>
+                <td>Name</td>
+                <td>${intern.intern_name}</td>
+            </tr>
+
+            <tr>
+                <td>Department</td>
+                <td>${intern.department}</td>
+            </tr>
+
+            <tr>
+                <td>Internship Duration</td>
+                <td>
+                ${intern.start_date} - ${intern.end_date}
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="report-section">
+            2. PERFORMANCE SUMMARY
+        </div>
+
+        <table class="report-table">
+
+            <tr>
+                <th>Metric</th>
+                <th>Value</th>
+            </tr>
+
+            <tr>
+                <td>Attendance</td>
+                <td>${intern.attendance}%</td>
+            </tr>
+
+            <tr>
+                <td>Performance Score</td>
+                <td>${performanceScore}/100</td>
+            </tr>
+
+        </table>
+
+        <div class="report-section">
+            3. PREDICTION RESULT
+        </div>
+
+        <div class="prediction-result ${resultClass}">
+            ${performance}
+        </div>
+
+        <div class="report-section">
+            4. REMARKS
+        </div>
+
+        <div class="report-box">
+            ${getRemarks(performance)}
+        </div>
+
+        <div class="report-section">
+            5. RECOMMENDATION
+        </div>
+
+        <div class="report-box">
+            ${getRecommendation(performance)}
+        </div>
+
+        <div class="report-footer">
+
+            <h3>Thank You!</h3>
+
+            <p>
+                This is an automatically generated report.
+            </p>
+
+        </div>
+
+    </div>
+
+    `;
+
+    if(showModal){
+    document.getElementById(
+        "reportModal"
+    ).style.display = "block";
+}
+}
+
+
+// CLOSE MODAL
+function closeModal(){
+
+    document.getElementById(
+        "reportModal"
+    ).style.display = "none";
+}
+
+
+// CLOSE MODAL ON OUTSIDE CLICK
+window.onclick = function(event){
+
+    const modal =
+    document.getElementById(
+        "reportModal"
+    );
+
+    if(event.target === modal){
+
+        modal.style.display = "none";
+    }
+}
+
+// DOWNLOAD SINGLE REPORT PDF
+async function downloadReport(id){
+
+    viewReport(id);
+
+    await new Promise(resolve =>
+        setTimeout(resolve, 100)
+    );
+
+    const report =
+    document.querySelector("#reportContent .report-template");
+
+    const canvas =
+    await html2canvas(report,{
+        scale:2
+    });
+
+    const imgData =
+    canvas.toDataURL("image/png");
+
+    const { jsPDF } = window.jspdf;
+
+    const doc =
+    new jsPDF("p","mm","a4");
+
+    const pdfWidth =
+    doc.internal.pageSize.getWidth();
+
+    const pdfHeight =
+    (canvas.height * pdfWidth) / canvas.width;
+
+    doc.addImage(
+        imgData,
+        "PNG",
+        0,
+        0,
+        pdfWidth,
+        pdfHeight
+    );
+
+    doc.save(id + "_Report.pdf");
+
+    closeModal();
+}
+
+
+// DOWNLOAD OVERALL REPORT
+async function downloadOverallReport(){
+
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF("p","mm","a4");
+
+    for(let i = 0; i < interns.length; i++){
+
+        const intern = interns[i];
+
+        // Generate report HTML
+        viewReport(intern.intern_id);
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 100)
+        );
+
+        const report =
+        document.querySelector(
+            "#reportContent .report-template"
+        );
+
+        const canvas =
+        await html2canvas(report,{
+            scale:2,
+            useCORS:true
+        });
+
+        const imgData =
+        canvas.toDataURL("image/png");
+
+        const pdfWidth =
+        doc.internal.pageSize.getWidth();
+
+        const pdfHeight =
+        (canvas.height * pdfWidth) /
+        canvas.width;
+
+        if(i > 0){
+            doc.addPage();
+        }
+
+        doc.addImage(
+            imgData,
+            "PNG",
+            0,
+            0,
+            pdfWidth,
+            pdfHeight
+        );
+    }
+
+    closeModal();
+
+    doc.save("Overall_Intern_Report.pdf");
+}
+
+// INITIAL LOAD
+
+updateStatistics();
+
+renderTable();
+
+createPagination();
+
+// MOBILE SIDEBAR
+function toggleSidebar() {
+
+    if (window.innerWidth > 768) {
+        return;
+    }
+
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+
+document.getElementById("overlay").addEventListener("click", function () {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+});
+
+function logout() {
+    window.location.href = "/logout";
+}
+
+</script>
+
+</body>
+</html>

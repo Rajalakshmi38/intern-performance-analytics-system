@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Prediction</title>
+
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/layout.css') }}">
+	
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/prediction.css') }}">
+
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/theme.css') }}">
+
+	<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+</head>
+<body class="{% if admin[7] == 'Dark' %}dark-theme{% endif %}">
+
+<!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+<!-- HEADER -->
+
+  <header class="top-header">
+
+    <div class="header-left">
+
+        <i class="fa-solid fa-bars menu-toggle"
+           onclick="toggleSidebar()"></i>
+
+        <div class="logo">
+            Intern Performance Prediction
+        </div>
+
+    </div>
+
+    <div class="header-icons">
+      <div class="profile">
+        <img
+          src="{{ url_for('static', filename='uploads/' + (admin[6] or 'default.png')) }}"
+          alt="Profile"
+          class="header-profile-img">
+
+          <div class="profile-info">
+            <span class="profile-name">{{ admin[3] }}</span>
+            <small>{{ admin[5] }}</small>
+          </div>
+
+      </div>
+
+    </div>
+  </header>
+
+    <!-- Sidebar -->
+    <div class="container">
+
+        <aside class="sidebar" id="sidebar">
+
+        <div>
+
+          <div class="sidebar-title">
+              <i class="fa-solid fa-microchip"></i>
+              <span>Performance AI</span>
+          </div>
+
+            <ul class="menu">
+
+                <li>
+                    <a href="/dashboard">
+                        <i class="fa-solid fa-table-columns"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/add_intern">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Add Intern
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/view_intern">
+                        <i class="fa-solid fa-users"></i>
+                        View Interns
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="/prediction">
+                        <i class="fa-solid fa-bullseye"></i>
+                        Prediction
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/reports">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Reports
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/settings">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+          </div>
+
+        <div class="logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </div>
+   </aside>
+
+
+  <main class="main-content">
+    <h1>Predictions</h1>
+
+    <div class="top-section">
+
+			<!-- Form Card -->
+			<div class="left-column">
+				<div class="card">
+
+						<h2>Enter Intern Details</h2>
+
+						<p class="subheading">
+								Input data points for real-time model inference
+						</p>
+						
+						<hr>
+						{% if error %}
+						<p style="color:red;margin-bottom:15px;">
+										{{ error }}
+						</p>
+						{% endif %}
+						<form method="POST" action="/fetch_intern">
+							<div class="form-grid">
+						    <div>
+									<label>Intern ID</label>
+									<input type="text" id="id" name="intern_id"
+									placeholder="INT-100" required>
+						    </div>
+
+								<div class="buttons fetch-row">
+									<button type="submit" class="fetch-btn">
+										Fetch
+									</button>
+								</div>
+
+								<div>
+									<label>Intern name</label>
+									<input type="text" id="name" name="intern_name"
+									value="{{ intern[1] if intern else '' }}" readonly>
+								</div>
+
+								<div>
+									<label>Attendance%</label>
+									<input type="number" id="attendance" name="attendance"
+									value="{{ intern[2] if intern else '' }}" readonly>
+								</div>
+
+								<div>
+									<label>Project Score</label>
+									<input type="number" id="project" name="project_score"
+									value="{{ intern[3] if intern else '' }}" readonly>
+								</div>    
+
+								<div>
+									<label>Task score</label>
+									<input type="number" id="task" name="task_score"
+									value="{{ intern[4] if intern else '' }}" readonly>
+								</div>
+							</div>
+			       </form>
+
+						<div class="buttons">
+							<form method="POST" action="/predict">
+
+								<input type="hidden" name="intern_id"
+								value="{{ intern[0] if intern else '' }}">
+
+								<button type="submit" class="predict-btn"
+									{% if not intern %}disabled{% endif %} >
+										Predict Performance
+								</button>
+
+								<button type="button" class="reset-btn"
+										onclick="window.location.href='/prediction'">
+										Reset
+								</button>
+							</form>
+						</div>
+					</div>
+
+        </div>
+
+        <div class="right-column">
+            <div class="result-card">
+
+              <h2>Predict Performance Score</h2>
+
+							<div class="percentage">
+							{{ predicted_score if predicted_score else 0 }}%
+							</div>
+
+							<div class="grade" id="grade">
+									Performance Grade:{{ grade if grade else "Not Predicted Yet" }}
+							</div>
+
+            </div>
+
+            <div class="card metrics">
+              <h2>Performance Metrics Breakout</h2>
+                <hr>
+
+                <div class="metric">
+                    <div class="label">
+                        <span>Attendance</span>
+                        <span id="attendanceVal">
+							{{ intern[2] if intern else 0 }}
+						</span>
+                    </div>
+
+                    <div class="bar-color">
+                        <div class="fill blue"
+                        id="attendanceBar"
+                        style="width:{{ intern[2] if intern else 0 }}%"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="label">
+                        <span>Project Score</span>
+                        <span id="projectVal">
+                            {{ intern[3] if intern else 0 }}
+                        </span>
+                    </div>
+
+                    <div class="bar-color">
+                        <div class="fill purple"
+                        id="projectBar"
+                        style="width:{{ intern[3] if intern else 0 }}%"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="label">
+                        <span>Performance Score</span>
+                        <span id="performanceVal">
+                                {{ predicted_score if predicted_score else 0 }}
+                        </span>
+                    </div>
+
+                    <div class="bar-color">
+                        <div class="fill orange"
+                            id="performanceBar"
+                            style="width:{{ predicted_score if predicted_score else 0 }}%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                  <div class="label">
+                      <span>Task Score</span>
+                      <span id="taskVal">
+                          {{ intern[4] if intern else 0 }}
+                      </span>
+                  </div>
+
+                  <div class="bar-color">
+                    <div class="fill red"
+                      id="taskBar"
+                      style="width:{{ intern[4] if intern else 0 }}%"></div>
+                    </div>
+                  </div>
+                </div>
+             </div>
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+
+</body>
+</html>

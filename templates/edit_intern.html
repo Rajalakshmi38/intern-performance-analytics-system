@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Intern</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/edit_intern.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/theme.css') }}">
+
+</head>
+
+<body class="{% if admin[7] == 'Dark' %}dark-theme{% endif %}">
+
+<div class="container">
+    <h2>Edit Intern</h2>
+
+    <p class="subtitle">
+        Update intern information
+    </p>
+
+    <form action="/update_intern/{{ intern[0] }}" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Intern ID</label>
+                <input
+                    type="text"
+                    name="intern_id"
+                    value="{{ intern[1] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Intern Name</label>
+                <input
+                    type="text"
+                    name="intern_name"
+                    value="{{ intern[2] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <input
+                    type="text"
+                    name="department"
+                    value="{{ intern[3] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Project Score</label>
+                <input
+                    type="number"
+                    name="project_score"
+                    value="{{ intern[4] }}"
+                    min="0"
+                    max="100"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Attendance</label>
+                <input
+                    type="number"
+                    name="attendance"
+                    value="{{ intern[5] }}"
+                    min="0"
+                    max="100"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Task Score</label>
+                <input
+                    type="number"
+                    name="task_score"
+                    value="{{ intern[6] }}"
+                    min="0"
+                    max="100"
+                    required>
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <a href="/view_intern" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="update-btn">
+                Update Intern
+            </button>
+
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

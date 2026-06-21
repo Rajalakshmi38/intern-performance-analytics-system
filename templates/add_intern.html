@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Intern</title>
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/layout.css') }}">
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/add_intern.css') }}">
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/theme.css') }}">
+  
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+</head>
+
+<body class="{% if admin[7] == 'Dark' %}dark-theme{% endif %}">
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- HEADER -->
+
+  <header class="top-header">
+
+    <div class="header-left">
+
+        <i class="fa-solid fa-bars menu-toggle"
+           onclick="toggleSidebar()"></i>
+
+        <div class="logo">
+            Intern Performance Prediction
+        </div>
+
+    </div>
+
+    <div class="header-icons">
+
+       <div class="profile">
+
+    <img
+      src="{{ url_for('static', filename='uploads/' + (admin[6] or 'default.png')) }}"
+      alt="Profile"
+      class="header-profile-img">
+
+    <div class="profile-info">
+        <span class="profile-name">{{ admin[3] }}</span>
+        <small>{{ admin[5] }}</small>
+    </div>
+
+</div>
+
+    </div>
+
+  </header>
+
+
+ <!-- Sidebar -->
+  <div class="container">
+
+        <aside class="sidebar" id="sidebar">
+
+        <div>
+
+            <div class="sidebar-title">
+                <i class="fa-solid fa-microchip"></i>
+                <span>Performance AI</span>
+            </div>
+
+            <ul class="menu">
+
+                <li>
+                    <a href="/dashboard">
+                        <i class="fa-solid fa-table-columns"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="/add_intern">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Add Intern
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/view_intern">
+                        <i class="fa-solid fa-users"></i>
+                        View Interns
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/prediction">
+                        <i class="fa-solid fa-bullseye"></i>
+                        Prediction
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/reports">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Reports
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/settings">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+          </div>
+
+    <div class="logout" onclick="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span>Logout</span>
+   </div>
+   </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      {% if success %}
+      <p style="color:green; margin-bottom:15px;">
+       {{ success }}
+       </p>
+      {% endif %}
+      
+      <!-- Form Section -->
+      <section class="form-section">
+
+        <div class="form-title">
+          <h2>Add Intern</h2>
+          <p>Add intern information to perform performance prediction</p>
+        </div>
+
+        <form id="internForm" method="POST" action="/add_intern">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Intern ID</label>
+              <input type="text" name="intern_id" placeholder="e.g. INT-100" required />
+            </div>
+
+            <div class="form-group">
+              <label>Intern Name</label>
+              <input type="text" name="intern_name" placeholder="Enter Full Name" required />
+            </div>
+
+            <div class="form-group">
+              <label>Department</label>
+              <input type="text" name="department" placeholder="e.g. Data Science" required />
+            </div>
+
+            <div class="form-group">
+              <label>Project Score</label>
+              <input type="number" name="project_score" min="0" max="100" placeholder="Enter Score" required />
+            </div>
+
+            <div class="form-group">
+              <label>Attendance</label>
+              <input type="number" name="attendance" min="0" max="100" placeholder="Attendance %" required />
+            </div>
+
+            <div class="form-group">
+              <label>Task Scores</label>
+              <input type="number" name="task_score" min="0" max="100" placeholder="Task Score" required />
+            </div>
+
+            <div class="form-group">
+              <label>Start Date</label>
+              <input type="date" name="start_date" class="date-color" required />
+            </div>
+
+            <div class="form-group">
+              <label>End Date</label>
+              <input type="date" name="end_date" class="date-color" required />       
+            </div>
+
+          </div>
+
+          <div class="button-group">
+            <button type="reset" class="reset-btn">Reset</button>
+            <button type="submit" class="add-btn">Add Interns</button>
+          </div>
+
+        </form>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/layout.js') }}"></script>
+</body>
+</html>

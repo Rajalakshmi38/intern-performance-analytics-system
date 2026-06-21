@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Settings</title>
+	
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/layout.css') }}">
+
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/settings.css') }}">
+
+	<link rel="stylesheet"
+	href="{{ url_for('static', filename='css/theme.css') }}">
+
+	<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="{% if admin[7] == 'Dark' %}dark-theme{% endif %}">
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- HEADER -->
+
+  <header class="top-header">
+
+    <div class="header-left">
+
+        <i class="fa-solid fa-bars menu-toggle"
+           onclick="toggleSidebar()"></i>
+
+        <div class="logo">
+            Intern Performance Prediction
+        </div>
+
+    </div>
+
+    <div class="header-icons">
+
+    <div class="profile">
+
+    <img
+      src="{{ url_for('static', filename='uploads/' + (admin[6] or 'default.png')) }}"
+      alt="Profile"
+      class="header-profile-img">
+
+    <div class="profile-info">
+        <span class="profile-name">{{ admin[3] }}</span>
+        <small>{{ admin[5] }}</small>
+    </div>
+  </div>
+  </div>
+</header>
+
+   <!-- Sidebar -->
+    <div class="container">
+
+        <aside class="sidebar" id="sidebar">
+
+        <div>
+
+            <div class="sidebar-title">
+                <i class="fa-solid fa-microchip"></i>
+                <span>Performance AI</span>
+            </div>
+
+            <ul class="menu">
+
+                <li>
+                    <a href="/dashboard">
+                        <i class="fa-solid fa-table-columns"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/add_intern">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Add Intern
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/view_intern">
+                        <i class="fa-solid fa-users"></i>
+                        View Interns
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/prediction">
+                        <i class="fa-solid fa-bullseye"></i>
+                        Prediction
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/reports">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Reports
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="/settings">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+          </div>
+
+        <div class="logout" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </div>
+   </aside>
+
+    <!-- CONTENT -->
+
+    <main class="main-content">
+
+        <h2>Settings</h2>
+
+        <div class="settings-wrapper">
+
+            <!-- PASSWORD CARD -->
+
+            <div class="card">
+              <form action="/change_password" method="POST">
+
+                <h3>Change Password</h3>
+
+                <label>Current Password</label>
+
+                <div class="input-box">
+                  <i class='fa-solid fa-lock'></i>
+                  <input type="password" id="currentPass" name="current_password" placeholder="Enter current password">
+                  <i class='fa-solid fa-eye-slash toggle-pass' onclick="togglePassword('currentPass',this)"></i>
+                </div>
+                {% if password_error %}
+                <p class="error" id="passwordMessage">
+                    {{ password_error }}
+                </p>
+                {% endif %}
+
+                <label>New Password</label>
+
+                <div class="input-box">
+                  <i class='fa-solid fa-lock'></i>
+                  <input type="password" id="newPass" name="new_password" placeholder="Enter new password">
+                  <i class='fa-solid fa-eye-slash toggle-pass' onclick="togglePassword('newPass',this)"></i>
+                </div>
+                <!--<p class="error" id="newError"></p>-->
+
+                <label>Confirm New Password</label>
+
+                <div class="input-box">
+                  <i class='fa-solid fa-shield-halved'></i>
+                  <input type="password" id="confirmPass" name="confirm_password" placeholder="Confirm new password">
+                  <i class='fa-solid fa-eye-slash toggle-pass' onclick="togglePassword('confirmPass',this)"></i>
+                </div>
+                
+
+                <button type="submit" class="btn">
+                    Update Password
+                </button>
+
+                {% if password_success %}
+                <p class="success" id="passwordMessage">
+                    {{ password_success }}
+                </p>
+                {% endif %}
+                </form>
+
+                <h3 class="prefer">Preferences</h3>
+
+                <form action="/update_theme" method="POST">
+
+                <label>Theme</label>
+
+                <select id="themeSelect" name="theme">
+                      <option value="Light"
+                          {% if admin[7] == 'Light' %}selected{% endif %}>
+                          Light
+                      </option>
+
+                      <option value="Dark"
+                          {% if admin[7] == 'Dark' %}selected{% endif %}>
+                          Dark
+                      </option>
+                </select>
+
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
+                <p class="success" id="settingsMsg"></p>
+                </form>
+                
+            </div>
+
+            <!-- UPDATE PROFILE -->
+
+        <div class="card">
+
+        <form action="/update_profile"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <h3>Update Profile</h3>
+
+            <div class="profile-section">
+
+                <img src="{{ url_for('static',
+                  filename='uploads/' + (admin[6] or 'default.png')) }}"
+                  id="profilePreview"
+                  class="profile-img">
+
+                <label for="profileImage" class="photo-btn">
+                    Change Photo
+                </label>
+
+                <input type="file"
+                    id="profileImage" name="profileImage"
+                    accept="image/*">
+
+            </div>
+
+            <label>Full Name</label>
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="fullName" name="full_name" value="{{ admin[3] }}" placeholder="Enter full name">
+            </div>
+
+            <label>Email</label>
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" name="email"value="{{ admin[1] }}" placeholder="Enter email">
+            </div>
+
+            <label>Department</label>
+            <div class="input-box">
+                <i class="fa-solid fa-building"></i>
+                <input type="text" id="department" name="department" value="{{ admin[4] }}" placeholder="Enter department">
+            </div>
+
+            <label>Designation</label>
+            <div class="input-box">
+                <i class="fa-solid fa-briefcase"></i>
+                <input type="text" id="designation" name="designation" value="{{ admin[5] }}" placeholder="Enter designation">
+            </div>
+
+            <button type="submit" class="btn">
+                Save Changes
+            </button>
+
+            <p class="success" id="profileMsg"></p>
+        </form>
+
+        </div>
+             
+        </div>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+
+</body>
+</html>

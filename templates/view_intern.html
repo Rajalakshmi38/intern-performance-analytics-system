@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>View Interns</title>
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/layout.css') }}">
+  
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/view_intern.css') }}">
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/theme.css') }}">
+  
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="{% if admin[7] == 'Dark' %}dark-theme{% endif %}">
+
+<!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+<!-- HEADER -->
+
+<header class="top-header">
+
+  <div class="header-left">
+
+    <i class="fa-solid fa-bars menu-toggle"
+       onclick="toggleSidebar()"></i>
+
+    <div class="logo">
+      Intern Performance Prediction
+    </div>
+
+  </div>
+
+  <div class="header-icons">
+
+    <div class="profile">
+
+    <img
+      src="{{ url_for('static', filename='uploads/' + (admin[6] or 'default.png')) }}"
+      alt="Profile"
+      class="header-profile-img">
+
+    <div class="profile-info">
+        <span class="profile-name">{{ admin[3] }}</span>
+        <small>{{ admin[5] }}</small>
+    </div>
+
+</div>
+
+  </div>
+
+</header>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div>
+
+      <div class="sidebar-title">
+        <i class="fa-solid fa-microchip"></i>
+        <span>Performance AI</span>
+      </div>
+
+      <ul class="menu">
+
+        <li>
+          <a href="/dashboard">
+            <i class="fa-solid fa-table-columns"></i>
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="/add_intern">
+            <i class="fa-solid fa-user-plus"></i>
+            Add Intern
+          </a>
+        </li>
+
+        <li class="active">
+          <a href="/view_intern">
+            <i class="fa-solid fa-users"></i>
+            View Intern
+          </a>
+        </li>
+
+        <li>
+          <a href="/prediction">
+            <i class="fa-solid fa-bullseye"></i>
+            Predictions
+          </a>
+        </li>
+
+        <li>
+          <a href="/reports">
+            <i class="fa-solid fa-chart-line"></i>
+            Reports
+          </a>
+        </li>
+
+        <li>
+          <a href="/settings">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+    <div class="logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Logout
+    </div>
+
+  </aside>
+
+  <!-- CONTENT -->
+
+  <main class="main-content">
+
+    <div class="page-title">
+      <h1>View Interns</h1>
+      <p>
+        Manage and monitor intern records and prediction results.
+      </p>
+    </div>
+
+    <!-- FILTER SECTION -->
+
+    <div class="filter-box">
+
+      <div class="filter-search">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          id="nameFilter"
+          placeholder="Filter by name">
+
+      </div>
+
+      <select id="departmentFilter">
+
+        <option value="all">
+          All Interns
+        </option>
+
+        {% for dept in departments %}
+        <option value="{{ dept[0] }}">
+            {{ dept[0] }}
+        </option>
+        {% endfor %}
+      </select>
+
+      <button class="add-btn"
+              onclick="openAddInternPage()">
+        + Add Intern
+      </button>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-container">
+
+      <table id="internTable">
+
+        <thead>
+
+          <tr>
+            <th>Intern ID</th>
+            <th>Intern Name</th>
+            <th>Department</th>
+            <th>Project Score</th>
+            <th>Attendance %</th>
+            <th>Task Score</th>
+            <th>Performance Score</th>
+            <th>Actions</th>
+          </tr>
+
+        </thead>
+
+       <tbody>
+
+          {% for intern in interns %}
+
+          <tr>
+              <td>{{ intern[1] }}</td>
+              <td>{{ intern[2] }}</td>
+              <td>{{ intern[3] }}</td>
+              <td>{{ intern[4] }}</td>
+              <td>{{ intern[5] }}</td>
+              <td>{{ intern[6] }}</td>
+
+              <td>
+                  {% if intern[7] %}
+                      {{ "%.2f"|format(intern[7]) }}
+                  {% else %}
+                      Not Predicted
+                  {% endif %}
+              </td>
+
+              <td class="actions">
+
+                  <a href="/edit_intern/{{ intern[0] }}">
+                      <button type="button" class="edit-btn">
+                          Edit
+                      </button>
+                  </a>
+
+                  <a href="/delete_intern/{{ intern[0] }}"
+                    onclick="return confirm('Delete this intern?')">
+                      <button type="button" class="delete-btn">
+                          Delete
+                      </button>
+                  </a>
+
+              </td>
+
+          </tr>
+
+          {% endfor %}
+
+          </tbody>
+        
+      </table>
+
+      <!-- FOOTER -->
+
+      <div class="table-footer">
+
+        <div id="totalInterns">
+          Total Interns: {{ interns|length }}
+        </div>
+
+        <div class="pagination">
+
+            <button id="prevBtn">
+                Previous
+            </button>
+
+            <span id="pageNumbers"></span>
+
+            <button id="nextBtn">
+                Next
+            </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/view_intern.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,170 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:#e9edf3;
+    padding: 15px;
+}
+
+.container{
+    width: 95%;
+    max-width: 420px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    padding: 20px 25px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.icon{
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+h1{
+    font-size: 2.5rem;
+    color: #1f2937;
+    margin-bottom: 15px;
+}
+
+.subtitle{
+    color: #444;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 50px;
+}
+
+.form-group{
+    text-align: left;
+}
+
+label{
+    display: block;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.input-box{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 12px 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.input-box span{
+    font-size: 22px;
+    margin-right: 10px;
+}
+
+.input-box input{
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 17px;
+    background: transparent;
+}
+
+.input-box input::placeholder{
+    color: #999;
+}
+
+.error{
+    color: red;
+    font-size: 14px;
+    margin-top: 8px;
+    min-height: 18px;
+}
+
+button{
+    width: 85%;
+    margin: auto;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #1f5fd3;
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #184db0;
+}
+
+/* Tablet */
+@media (max-width: 768px){
+
+    .container{
+        max-width: 450px;
+        min-height: auto;
+        padding: 35px 25px;
+        border-radius: 35px;
+    }
+
+    h1{
+        font-size: 2rem;
+    }
+
+    .subtitle{
+        font-size: 16px;
+    }
+
+    label{
+        font-size: 18px;
+    }
+
+    button{
+        font-size: 18px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px){
+
+    .container{
+        padding: 30px 20px;
+        border-radius: 30px;
+    }
+
+    .icon{
+        font-size: 50px;
+    }
+
+    h1{
+        font-size: 1.8rem;
+    }
+
+    .subtitle{
+        font-size: 14px;
+        margin-bottom: 35px;
+    }
+
+    label{
+        font-size: 16px;
+    }
+
+    .input-box input{
+        font-size: 15px;
+    }
+
+    button{
+        padding: 13px;
+        font-size: 16px;
+    }
+}

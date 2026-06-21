@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/layout.css') }}">
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/theme.css') }}">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body class="{% if admin[7] == 'Dark' %}dark-theme{% endif %}">
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- HEADER -->
+
+<header class="top-header">
+
+    <div class="header-left">
+
+        <i class="fa-solid fa-bars menu-toggle"
+           onclick="toggleSidebar()"></i>
+
+        <div class="logo">
+            Intern Performance Prediction
+        </div>
+
+    </div>
+
+    <div class="header-icons">
+
+      <div class="profile">
+
+        <img
+          src="{{ url_for('static', filename='uploads/' + (admin[6] or 'default.png')) }}"
+          alt="Profile"
+          class="header-profile-img">
+
+        <div class="profile-info">
+            <span class="profile-name">{{ admin[3] }}</span>
+            <small>{{ admin[5] }}</small>
+        </div>
+
+      </div>
+
+    </div>
+</header>
+
+  <!-- SIDEBAR -->
+<div class="container">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div>
+
+        <div class="sidebar-title">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Performance AI</span>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <a href="/dashboard">
+                    <i class="fa-solid fa-table-columns"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/add_intern">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Add Intern
+                </a>
+            </li>
+
+            <li>
+                <a href="/view_intern">
+                    <i class="fa-solid fa-users"></i>
+                    View Interns
+                </a>
+            </li>
+
+            <li>
+                <a href="/prediction">
+                    <i class="fa-solid fa-bullseye"></i>
+                    Prediction
+                </a>
+            </li>
+
+            <li>
+                <a href="/reports">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main-content">
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+      <h2>Dashboard Overview</h2>
+      <p>Welcome back. Here is the latest overview of intern performance metrics.</p>
+
+      <!-- CARDS -->
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Total Interns</div>
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <h3>{{ total_interns }}</h3>
+
+          <div class="progress">
+            <span class="blue"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">High Performers</div>
+            <i class="fa-solid fa-star"></i>
+          </div>
+
+          <h3>{{ excellent_count }}</h3>
+
+          <div class="progress">
+            <span class="green"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Average Performance</div>
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+
+          <h3>{{ good_count }}</h3>
+
+          <div class="progress">
+            <span class="orange"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Low Performers</div>
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+
+          <h3>{{ needs_count }}</h3>
+
+          <div class="progress">
+            <span class="red"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ANALYTICS -->
+
+      <div class="analytics">
+
+        <!-- BAR CHART -->
+
+        <div class="chart-box">
+
+          <div class="box-header">
+            <h3>Performance Analysis</h3>
+            <span class="view">View Details</span>
+          </div>
+
+          <div class="bars">
+
+              <div class="bar"
+                  style="height: {{ avg_attendance * 2 }}px;">
+                  <span>Attendance</span>
+              </div>
+
+              <div class="bar"
+                  style="height: {{ avg_project * 2 }}px;">
+                  <span>Project Score</span>
+              </div>
+
+              <div class="bar"
+                  style="height: {{ avg_task * 2 }}px;">
+                  <span>Task Score</span>
+              </div>
+
+              <div class="bar"
+                  style="height: {{ avg_performance * 2 }}px;">
+                  <span>Performance</span>
+              </div>
+
+          </div>
+        </div>
+
+        <!-- PIE -->
+
+        <div class="grade-box">
+
+          <div class="box-header">
+            <h3>Intern Grade Distribution</h3>
+          </div>
+
+          <div class="circle-wrap">
+
+            <div class="circle">
+              <div class="circle-inner">
+                <h2>{{ total_interns }}</h2>
+                <p>Total</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="legend">
+
+            <div>
+              <span><span class="dot dot-blue"></span>A Grade</span>
+              <span>45%</span>
+            </div>
+
+            <div>
+              <span><span class="dot dot-green"></span>B Grade</span>
+              <span>35%</span>
+            </div>
+
+            <div>
+              <span><span class="dot dot-orange"></span>C Grade & Below</span>
+              <span>20%</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+  <!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='js/layout.js') }}"></script>
+
+</body>
+</html>

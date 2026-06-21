@@ -1,0 +1,186 @@
+/* Main Content */
+.main-content{
+  flex:1;
+  padding:30px; 
+  min-width:0;
+}
+
+.page-title{
+  margin-bottom:25px;
+}
+
+.page-title h1{
+  font-size:34px;
+  margin-bottom:8px;
+}
+
+.page-title p{
+  color:#666;
+  font-size:14px;
+}
+
+/* ================= FILTER ================= */
+
+.filter-box{
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:12px;
+  padding:18px;
+  display:flex;
+  align-items: center;
+  justify-content: space-between;
+  gap:15px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+}
+
+.filter-search{
+  width:280px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.filter-search input{
+  width:100%;
+  border:none;
+  outline:none;
+}
+
+.filter-box select{
+  padding:11px;
+  width:220px;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+
+.add-btn{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.add-btn:hover{
+  background:#1d4ed8;
+}
+
+/* ================= TABLE ================= */
+
+.table-container{
+  background:white;
+  border-radius:12px;
+  border:1px solid #ddd;
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  min-width:900px;
+  border-collapse:collapse;
+}
+
+thead{
+  background:#f3f4f6;
+}
+
+th,td{
+  padding:16px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+}
+
+th{
+  color:#4b5563;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+}
+
+.edit-btn{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.delete-btn{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.edit-input{
+  width:100%;
+  padding:6px;
+  border:1px solid #ccc;
+  border-radius:4px;
+}
+
+/* ================= FOOTER ================= */
+
+.table-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.pagination{
+  display:flex;
+  gap:8px;
+}
+
+.pagination button{
+  border:none;
+  background:#e5e7eb;
+  padding:8px 14px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.active-page{
+  background:#2563eb !important;
+  color:white;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+ 
+  .page-title h1{
+    font-size:28px;
+  }
+
+  .filter-box{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .filter-search,
+  .filter-box select,
+  .add-btn{
+    width:100%;
+  }
+
+  .table-footer{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+}

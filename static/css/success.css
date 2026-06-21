@@ -1,0 +1,93 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#e9edf3;
+    padding:20px;
+}
+
+.success-container{
+    width:95%;
+    max-width:420px;
+    background:#fff;
+    border:1px solid #ccc;
+    border-radius:35px;
+    padding:35px 25px 50px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.icon{
+    width:60px;
+    height:60px;
+    background:#000;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 30px;
+    font-size:40px;
+    font-weight:bold;
+}
+
+h1{
+    font-size:2rem;
+    color:#1f2937;
+    margin-bottom:30px;
+}
+
+.message{
+    font-size:1.1rem;
+    color:#374151;
+    line-height:1.8;
+    margin-bottom:50px;
+}
+
+.btn{
+    width:85%;
+    margin:auto;
+    max-width:340px;
+    height:50px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:#fff;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* Mobile Responsive */
+@media (max-width:600px){
+
+    .success-container{
+        border-radius:25px;
+        padding:25px 20px 40px;
+    }
+
+    h1{
+        font-size:1.5rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+
+    .btn{
+        height:48px;
+        font-size:1rem;
+    }
+}

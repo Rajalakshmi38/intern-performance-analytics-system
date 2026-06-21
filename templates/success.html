@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Reset Success</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/success.css') }}">
+
+</head>
+<body>
+
+<div class="success-container">
+
+    <div class="icon">✓</div>
+
+    <h1>Password Reset Successfully</h1>
+
+    <div class="message">
+        Your Password has been reset successfully.<br><br>
+        You can now login with your new password.
+    </div>
+
+    <a href="/" class="btn-link">
+    <button type="button" class="btn">
+        Back to Login
+    </button>
+    </a> 
+
+</div>
+
+<script>
+
+// Press Enter anywhere on the page
+document.addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+        goToLogin();
+    }
+});
+</script>
+
+</body>
+</html>
